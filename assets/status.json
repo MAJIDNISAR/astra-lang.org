@@ -1,20 +1,22 @@
 {
- "updated": "2026-11-17",
+ "updated": "2026-12-24",
  "release": {
-  "version": "v0.13.13-alpha",
-  "date": "2026-11-17",
-  "tests": 973,
+  "version": "v0.13.14-alpha",
+  "date": "2026-12-24",
+  "tests": 979,
   "releaseChecks": "75 of 75",
   "platforms": [
    "macOS Apple Silicon",
    "macOS Intel",
+   "Linux x64",
+   "Windows x64",
    "WebAssembly"
   ]
  },
  "main": {
   "tests": 979,
   "releaseChecks": "75 of 75",
-  "note": "Main after v0.13.13: a call's result can be called directly (pick(0)(7)); Mifa new, check, remove and fmt - 979 tests"
+  "note": "Main is at v0.13.14-alpha - 979 tests"
  },
  "astra": {
   "statuses": [
@@ -58,13 +60,6 @@
      "Slices + list comprehensions",
      "Sets",
      "Math built-ins (abs, min, max, round)",
-     "Calling a call's result, pick(0)(7) (on main)"
-    ]
-   },
-   {
-    "id": "shipped",
-    "name": "New in v0.13.13",
-    "items": [
      "Function values: stored, returned, called",
      "Closures inside closures",
      "Sets and maps print and compare",
@@ -72,6 +67,13 @@
      "Math library: sin, log, pow, PI",
      "xs[-1], slice steps and pop",
      "todo() + astra fix for missing arms"
+    ]
+   },
+   {
+    "id": "shipped",
+    "name": "New in v0.13.14",
+    "items": [
+     "Calling a call's result: pick(0)(7)"
     ]
    },
    {
@@ -114,14 +116,14 @@
      "Package registry (publish, add, yank, search)",
      "Registry dependencies by version",
      "Checksums pinned in astra.lock",
-     "Cargo's new, check, remove, fmt (on main)"
+     "verify type-checks the project"
     ]
    },
    {
     "id": "shipped",
-    "name": "New in v0.13.13",
+    "name": "New in v0.13.14",
     "items": [
-     "verify type-checks the project"
+     "Cargo's new, check, remove, fmt"
     ]
    },
    {
@@ -315,6 +317,12 @@
    "date": "2026-11-17",
    "tests": 973,
    "summary": "Function values (stored, returned, called) and closures inside closures; sets and maps print, compare and iterate; slice steps, xs.pop() and xs[-1]; mixed int/float and the C math library (sin, log, pow, PI, E); Python and Rust spellings (len, in, upper, items, loop, catch e); todo() with astra fix adding missing match arms and trait methods; mifa verify type-checks the project. Fixes three wrong answers in v0.13.12 (do/while and switch did nothing, an enum mut self method returned 0, ? on a string error). Linux and Windows builds follow."
+  },
+  {
+   "version": "v0.13.14-alpha",
+   "date": "2026-12-24",
+   "tests": 979,
+   "summary": "A call's result can be called directly (pick(0)(7), twice(double)(5)); Mifa gains Cargo's everyday commands: new, check, remove and fmt; serde_json updated for three advisories. Built for every platform: macOS, Linux, Windows and WebAssembly."
   }
  ],
  "memory": {

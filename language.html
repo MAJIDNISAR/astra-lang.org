@@ -527,7 +527,9 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       A closure may use the variables around it. Since v0.13.13 a function
       is also a value: <code>let op: fn(int) -&gt; int = double</code>, a
       <code>fn(..)</code> struct field, a function returned by a function and
-      called through (<code>op(21)</code>). A closure that captures variables
+      called through (<code>op(21)</code>). Since v0.13.14 a call's result
+      can be called directly: <code>pick(0)(7)</code>,
+      <code>twice(double)(5)</code>. A closure that captures variables
       can be passed but not yet stored or returned.</p>
     </div>
   </section>
