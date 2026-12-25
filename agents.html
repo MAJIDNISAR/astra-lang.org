@@ -173,7 +173,9 @@
         (human output ends with <code>(line N, column M)</code>); a function
         reports all of its independent errors in one run, not just the first;
         capability errors (E0014) point at the offending built-in call. Errors
-        in imported modules and in function signatures still have no line (<code>null</code>, never <code>0</code>).</li>
+        in imported modules and in function signatures still have no line (<code>null</code>, never <code>0</code>).
+        On <code>main</code> (not yet released), a module error (E0013) for a
+        private or unknown item points at the statement that names it.</li>
         <li><strong><code>suggestion</code></strong> is a human/LLM-readable repair hint, name-aware where possible.</li>
         <li>Success shape: <code>{"success": true, "diagnostics": []}</code>.</li>
       </ul>
@@ -209,7 +211,9 @@
         called on the wrapper (E0007, <code>read_file(p).split(" ")</code>):
         the message says how to take the value out, and the fix adds
         <code>?</code> (in a function that returns the same kind of wrapper)
-        or <code>.unwrap()</code>. How models do on real tasks:
+        or <code>.unwrap()</code>. With it, Claude Sonnet solved 15 of 16
+        benchmark tasks on the first try (2 of 16 before), 13 of them after
+        <code>astra fix</code> alone. How models do on real tasks:
         <a href="benchmarks.html#models-writing-astra">Models writing Astra, measured</a>.</li>
         <li><code>"fix": null</code> means no unambiguous repair is known; hand
         the diagnostic to the model as before.</li>

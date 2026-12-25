@@ -256,6 +256,7 @@ RESULT: all outputs verified.</code></pre>
         <thead><tr><th>Model</th><th>Astra, first try</th><th>Astra, within 3 repairs</th><th>Python, first try</th><th>Python, within 3 repairs</th></tr></thead>
         <tbody>
           <tr><td data-label="Model">Claude Sonnet</td><td data-label="Astra, first try">2 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (0.88 repairs on average)</td><td data-label="Python, first try">16 / 16</td><td data-label="Python, within 3 repairs">16 / 16</td></tr>
+          <tr><td data-label="Model">Claude Sonnet, on <code>main</code> (2026-12-25)</td><td data-label="Astra, first try">15 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (0.12 repairs on average)</td><td data-label="Python, first try">16 / 16 (not re-run)</td><td data-label="Python, within 3 repairs">16 / 16 (not re-run)</td></tr>
           <tr><td data-label="Model">qwen3-coder-30b (local)</td><td data-label="Astra, first try">0 / 16</td><td data-label="Astra, within 3 repairs">3 / 16</td><td data-label="Python, first try">6 / 16</td><td data-label="Python, within 3 repairs">9 / 16</td></tr>
         </tbody>
       </table></div>
@@ -275,7 +276,16 @@ RESULT: all outputs verified.</code></pre>
       not a chain of follow-on errors; the guide lists the type each input
       function returns; <code>s[i]</code> gives the character at
       <code>i</code>, and <code>for i in 0..len(xs)</code>, which failed on
-      both engines, works. A run of qwen4-35b-a3b is not shown: its Astra
+      both engines, works.</p>
+      <p>Claude Sonnet, run again on <code>main</code> with the same
+      guide and tasks, solved 15 of 16 Astra tasks on the first try (2 of 16
+      with v0.13.14). The model still wrote
+      <code>read_file(path).split(..)</code> in 13 of its 16 first programs,
+      because the guide used for this benchmark is fixed and predates the
+      list of input types; <code>astra fix</code> added the
+      <code>.unwrap()</code> in all 13 without asking the model again. The
+      Python half wasn't re-run: it doesn't use Astra's compiler. A run of
+      qwen4-35b-a3b is not shown: its Astra
       replies ran out of room while the model was still reasoning, so it
       will be run again with a larger reply limit.</p>
     </div>

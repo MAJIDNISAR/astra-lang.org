@@ -348,6 +348,17 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
       as the element, and a set prints and compares by value
       (<a href="#spellings-math">below</a>). Not yet: several
       <code>for</code>s in one comprehension.</p>
+      <p>On <code>main</code> (not yet released): with braces, the same form
+      builds a map or a set.</p>
+<pre><code><span class="kw">fn</span> <span class="fn">main</span>():
+    <span class="kw">let</span> words = [<span class="s">"apple"</span>, <span class="s">"fig"</span>, <span class="s">"kiwi"</span>]
+    <span class="kw">let</span> lengths = {w: <span class="fn">len</span>(w) <span class="kw">for</span> w <span class="kw">in</span> words <span class="kw">if</span> <span class="fn">len</span>(w) &gt; <span class="n">3</span>}
+    <span class="fn">print</span>(lengths)                    <span class="c">// {apple: 5, kiwi: 4}</span>
+    <span class="fn">print</span>(lengths[<span class="s">"kiwi"</span>])            <span class="c">// 4</span>
+    <span class="kw">let</span> remainders = {x % <span class="n">3</span> <span class="kw">for</span> x <span class="kw">in</span> [<span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>]}
+    <span class="fn">print</span>(remainders)                 <span class="c">// {0, 1, 2}</span></code></pre>
+      <p>Not yet: two loop variables (<code>{k: v for k, v in pairs}</code>),
+      which is refused with a message that says so.</p>
     </div>
   </section>
 
@@ -614,6 +625,9 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
 
 <span class="fn">print</span>(Point { x: <span class="n">1</span>, y: <span class="n">2</span> } == Point { x: <span class="n">1</span>, y: <span class="n">2</span> })  <span class="c">// true</span>
 <span class="fn">print</span>(Point { x: <span class="n">1</span>, y: <span class="n">2</span> })   <span class="c">// Point { x: 1, y: 2 }</span></code></pre>
+      <p>An enum can derive them too (v0.13.13). On <code>main</code> (not yet
+      released), a variant may hold a list: <code>Items([1, 2])</code> prints
+      as <code>Items([1, 2])</code> and compares item by item.</p>
     </div>
   </section>
 
@@ -704,9 +718,10 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
     <span class="kw">return</span> <span class="n">0</span></code></pre>
       </div>
       <p>Import cycles, missing modules and private or unknown items are
-      compile errors with code <code>E0013</code>, pointing at the
-      <code>import</code> line, the same JSON diagnostics an agent already
-      handles. Modules are resolved into one program before type checking,
+      compile errors with code <code>E0013</code>, the same JSON diagnostics
+      an agent already handles. A missing module or a cycle points at the
+      <code>import</code> line; on <code>main</code> (not yet released), a
+      private or unknown item points at the statement that names it. Modules are resolved into one program before type checking,
       so the interpreter and the native compiler behave identically.</p>
     </div>
   </section>
