@@ -91,6 +91,7 @@ RESULT: all outputs verified.</code></pre>
       <li><a href="#native-speed-including-compile-time">Native speed, including compile time</a></li>
       <li><a href="#verification-is-fast-enough-for-every-loop-itera">Verify after every edit</a></li>
       <li><a href="#the-repair-loop-closes">The repair loop closes</a></li>
+      <li><a href="#models-writing-astra">Models writing Astra, measured</a></li>
       <li><a href="#agent-mistakes-rejected-before-execution">Agent mistakes rejected before execution</a></li>
       <li><a href="#deterministic-dependency-resolution">Deterministic dependency resolution</a></li>
       <li><a href="#correctness-metrics">Correctness metrics</a></li>
@@ -235,6 +236,46 @@ RESULT: all outputs verified.</code></pre>
       expected output.</p>
       <p><strong>Result:</strong> <span class="badge done">pass</span>, broken → JSON(line 2, col 13, E0002) → repaired → native, in one
       scripted pass.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 id="models-writing-astra">Models writing Astra, measured <span class="badge wip">in progress</span></h2>
+      <p><strong>Claim:</strong> a model that has never seen Astra can write
+      correct Astra programs from the developer guide alone.</p>
+      <p><strong>Test:</strong> <code>benchmarks/agent/run.py</code> gives a
+      model eight small problem-shaped tasks (a config loader, a grade book,
+      a log analyser, a sales report, a text search and others), the
+      developer guide, and no tools. Each program must print the right output
+      on the example and on hidden data. When it fails, the model sees the
+      diagnostics (or the wrong output) and gets up to three repairs. The same
+      tasks are given in Python. Two samples per task and language, with
+      v0.13.14-alpha, 2026-12-24.</p>
+      <div class="table-wrap stack"><table>
+        <thead><tr><th>Model</th><th>Astra, first try</th><th>Astra, within 3 repairs</th><th>Python, first try</th><th>Python, within 3 repairs</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Model">Claude Sonnet</td><td data-label="Astra, first try">2 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (0.88 repairs on average)</td><td data-label="Python, first try">16 / 16</td><td data-label="Python, within 3 repairs">16 / 16</td></tr>
+          <tr><td data-label="Model">qwen3-coder-30b (local)</td><td data-label="Astra, first try">0 / 16</td><td data-label="Astra, within 3 repairs">3 / 16</td><td data-label="Python, first try">6 / 16</td><td data-label="Python, within 3 repairs">9 / 16</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Result:</strong> <span class="badge wip">not yet equal to Python</span>.
+      With repairs, Claude Sonnet solved every Astra task, and every solved
+      program gave the same output as a native binary. On the first try it
+      solved 2 of 16, and all 14 misses were the same mistake:
+      <code>read_file(path).split(..)</code>, calling a method on the
+      <code>Result</code> that <code>read_file</code> returns instead of on the
+      text inside it. The smaller local model's most common errors were
+      indexing a string with <code>s[i]</code> (use <code>s.char_at(i)</code>
+      today) and mixing braced and indented blocks in one file.</p>
+      <p>On <code>main</code> since 2026-12-24 (not yet released): that
+      error says the text is inside the <code>Result</code> and to add
+      <code>?</code> or <code>.unwrap()</code>, or to <code>match</code> it,
+      and <code>astra fix</code> adds it; one mistake now gives one error,
+      not a chain of follow-on errors; the guide lists the type each input
+      function returns. A run of qwen4-35b-a3b is not shown: its Astra
+      replies ran out of room while the model was still reasoning, so it
+      will be run again with a larger reply limit.</p>
     </div>
   </section>
 
