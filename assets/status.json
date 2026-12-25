@@ -68,7 +68,8 @@
      "xs[-1], slice steps and pop",
      "todo() + astra fix for missing arms",
      "s[i] on strings (on main)",
-     "Map + set comprehensions (on main)"
+     "Map + set comprehensions (on main)",
+     "Traits in modules and on int, str (on main)"
     ]
    },
    {

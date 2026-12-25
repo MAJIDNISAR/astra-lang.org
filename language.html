@@ -628,6 +628,30 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       <p>An enum can derive them too (v0.13.13). On <code>main</code> (not yet
       released), a variant may hold a list: <code>Items([1, 2])</code> prints
       as <code>Items([1, 2])</code> and compares item by item.</p>
+      <p>On <code>main</code> (not yet released), a built-in type can implement
+      a trait: <code>impl Describe for int</code>, and the same for
+      <code>float</code>, <code>bool</code> and <code>str</code>. The method is
+      called on the value, and a bound <code>T: Describe</code> accepts it:</p>
+<pre><code><span class="kw">trait</span> Describe:
+    <span class="kw">fn</span> <span class="fn">describe</span>(self) -&gt; <span class="kw">str</span>
+
+<span class="kw">impl</span> Describe <span class="kw">for</span> <span class="kw">int</span>:
+    <span class="kw">fn</span> <span class="fn">describe</span>(self) -&gt; <span class="kw">str</span>:
+        <span class="s">&quot;int ${self}&quot;</span>
+
+<span class="kw">impl</span> Describe <span class="kw">for</span> <span class="kw">str</span>:
+    <span class="kw">fn</span> <span class="fn">describe</span>(self) -&gt; <span class="kw">str</span>:
+        <span class="s">&quot;text of ${len(self)}&quot;</span>
+
+<span class="kw">fn</span> <span class="fn">show</span>&lt;T: Describe&gt;(x: T) -&gt; <span class="kw">str</span>:
+    x.<span class="fn">describe</span>()
+
+<span class="fn">print</span>(<span class="n">5</span>.<span class="fn">describe</span>())        <span class="c">// int 5</span>
+<span class="fn">print</span>(<span class="fn">show</span>(<span class="s">&quot;hello&quot;</span>))      <span class="c">// text of 5</span></code></pre>
+      <p>Methods on a built-in type always come from a trait:
+      <code>impl int:</code> on its own is an error that says so. A bound that
+      names a trait nobody declared is reported at the function (E0020), even
+      before anything calls it.</p>
     </div>
   </section>
 
@@ -681,7 +705,10 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       results, struct fields, and <code>Option</code> and <code>Map</code>
       values. A method call runs the method of the type inside, on both
       engines. A list literal that mixes types needs the annotation, as
-      <code>shapes</code> has above. An enum can have methods too:
+      <code>shapes</code> has above. On <code>main</code> (not yet released),
+      so may a map literal:
+      <code>let by_name: Map&lt;str, dyn Shape&gt; = {&quot;a&quot;: Square { side: 3 }, &quot;b&quot;: Rect { w: 2, h: 5 }}</code>,
+      and <code>by_name[&quot;b&quot;].area()</code> is <code>10</code>. An enum can have methods too:
       <code>impl Light:</code>, called as <code>light.label()</code>. Methods
       that take <code>mut self</code> can't be called through
       <code>dyn</code> yet.</p>
@@ -721,7 +748,11 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       compile errors with code <code>E0013</code>, the same JSON diagnostics
       an agent already handles. A missing module or a cycle points at the
       <code>import</code> line; on <code>main</code> (not yet released), a
-      private or unknown item points at the statement that names it. Modules are resolved into one program before type checking,
+      private or unknown item points at the statement that names it. Also on
+      <code>main</code>, a module may declare a <code>pub trait</code>; another
+      file implements it and uses it by its path (<code>impl shapes::Shape for
+      Rect</code>, <code>fn total&lt;T: shapes::Shape&gt;</code>,
+      <code>[dyn shapes::Shape]</code>). Modules are resolved into one program before type checking,
       so the interpreter and the native compiler behave identically.</p>
     </div>
   </section>
