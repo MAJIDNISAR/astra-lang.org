@@ -102,6 +102,13 @@
 <span class="kw">let</span> checks = <span class="n">55</span>              <span class="c">// inferred int</span>
 
 <span class="fn">print</span>(<span class="s">"${name} v${version}: ${checks} release checks pass"</span>)</code></pre>
+      <p>On <code>main</code> (not yet released), a second <code>let</code>
+      of a name shadows the first, in the same block too, and may change its
+      type, as in Rust:</p>
+<pre><code><span class="kw">let</span> line = <span class="s">"  a b c  "</span>
+<span class="kw">let</span> line = line.<span class="fn">trim</span>()           <span class="c">// still a str</span>
+<span class="kw">let</span> line = line.<span class="fn">split</span>(<span class="s">" "</span>)      <span class="c">// now a [str]</span>
+<span class="fn">print</span>(<span class="fn">len</span>(line))                 <span class="c">// 3</span></code></pre>
       <p>Strings have the methods you reach for first, on both engines. A
       <code>for</code> loop over a string visits one character at a time,
       and <code>&lt;</code> / <code>&gt;</code> compare strings
