@@ -266,14 +266,16 @@ RESULT: all outputs verified.</code></pre>
       <code>read_file(path).split(..)</code>, calling a method on the
       <code>Result</code> that <code>read_file</code> returns instead of on the
       text inside it. The smaller local model's most common errors were
-      indexing a string with <code>s[i]</code> (use <code>s.char_at(i)</code>
-      today) and mixing braced and indented blocks in one file.</p>
-      <p>On <code>main</code> since 2026-12-24 (not yet released): that
+      indexing a string with <code>s[i]</code> (in v0.13.14, use
+      <code>s.char_at(i)</code>) and mixing braced and indented blocks in one file.</p>
+      <p>On <code>main</code> (not yet released): that
       error says the text is inside the <code>Result</code> and to add
       <code>?</code> or <code>.unwrap()</code>, or to <code>match</code> it,
       and <code>astra fix</code> adds it; one mistake now gives one error,
       not a chain of follow-on errors; the guide lists the type each input
-      function returns. A run of qwen4-35b-a3b is not shown: its Astra
+      function returns; <code>s[i]</code> gives the character at
+      <code>i</code>, and <code>for i in 0..len(xs)</code>, which failed on
+      both engines, works. A run of qwen4-35b-a3b is not shown: its Astra
       replies ran out of room while the model was still reasoning, so it
       will be run again with a larger reply limit.</p>
     </div>

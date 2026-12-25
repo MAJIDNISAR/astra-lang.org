@@ -118,6 +118,23 @@
       <p>Also <code>split</code>, <code>trim</code>, <code>substring</code>,
       <code>index_of</code>, <code>ends_with</code>, <code>to_upper</code>
       and <code>chars()</code>. <span class="badge done">v0.13.1</span></p>
+      <p>On <code>main</code> (not yet released): <code>s[i]</code> gives the
+      character at position <code>i</code>, <code>s[-1]</code> the last one,
+      and a range loop can use <code>len(s)</code> in its bounds.</p>
+<pre><code><span class="kw">let</span> word = <span class="s">"level"</span>
+<span class="fn">print</span>(word[<span class="n">0</span>])                   <span class="c">// l</span>
+<span class="fn">print</span>(word[<span class="n">-1</span>])                  <span class="c">// l</span>
+<span class="fn">print</span>(word[<span class="n">1</span>:<span class="n">3</span>])                 <span class="c">// ev</span>
+<span class="kw">let</span> same = <span class="kw">true</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="n">0</span>..<span class="fn">len</span>(word):
+    <span class="kw">if</span> word[i] != word[<span class="fn">len</span>(word) - <span class="n">1</span> - i]:
+        same = <span class="kw">false</span>
+<span class="fn">print</span>(same)                      <span class="c">// true</span></code></pre>
+      <p>A string can't be changed through an index: <code>s[0] = "c"</code>
+      is a type error that says to build a new string instead
+      (<code>s.replace(old, new)</code>, or slices and <code>+</code>:
+      <code>"c" + s[1:]</code>). An index past the end stops the program
+      with the same message on both engines.</p>
     </div>
   </section>
 
