@@ -416,7 +416,10 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
       <code>PI</code> and <code>E</code>; <code>int</code> and
       <code>float</code> mix in arithmetic, and an integer literal is
       accepted where a float is expected (an int <em>variable</em> still
-      needs <code>to_float()</code>). Rust's <code>loop:</code> and Python's
+      needs <code>to_float()</code>). On <code>main</code>, for the next
+      release, that holds inside list, map and tuple literals too:
+      <code>[1, 2.5, 3]</code> is a <code>[float]</code> and
+      <code>mean([1, 2, 4])</code> passes floats. Rust's <code>loop:</code> and Python's
       <code>catch e:</code> work too. A function of your own with one of
       these names wins.</p>
       <p>Since v0.13.15, a float prints in full: the shortest digits that
