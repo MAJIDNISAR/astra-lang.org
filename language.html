@@ -584,7 +584,13 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       <code>fn(..)</code> struct field, a function returned by a function and
       called through (<code>op(21)</code>). Since v0.13.14 a call's result
       can be called directly: <code>pick(0)(7)</code>,
-      <code>twice(double)(5)</code>. A closure that captures variables
+      <code>twice(double)(5)</code>. On <code>main</code> after v0.13.15,
+      functions also go in lists, maps and <code>Option</code>s
+      (<code>let fs: [fn(int) -&gt; int] = [double, inc]</code>, a
+      <code>Map&lt;str, fn(int) -&gt; int&gt;</code> dispatch table,
+      <code>Some(double)</code>), <code>xs.map(f)</code> takes a function held
+      in a variable, and a generic <code>fn apply&lt;T&gt;(f: fn(T) -&gt; T, x: T)</code>
+      takes a function's name. A closure that captures variables
       can be passed but not yet stored or returned.</p>
     </div>
   </section>
