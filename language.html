@@ -419,6 +419,14 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
       needs <code>to_float()</code>). Rust's <code>loop:</code> and Python's
       <code>catch e:</code> work too. A function of your own with one of
       these names wins.</p>
+      <p>On <code>main</code> (not yet released), a float prints in full:
+      the shortest digits that read back as the same value, as in Python and
+      Rust. v0.13.14 rounds to 6 significant digits.</p>
+<pre><code><span class="fn">print</span>(<span class="n">1.0</span> / <span class="n">3.0</span>)                   <span class="c">// 0.3333333333333333</span>
+<span class="fn">print</span>(<span class="n">2</span> ** <span class="n">0.5</span>)                    <span class="c">// 1.4142135623730951</span>
+<span class="fn">print</span>(<span class="n">100000000.5</span>)                 <span class="c">// 100000000.5</span>
+<span class="fn">print</span>(<span class="n">0.1</span> + <span class="n">0.2</span>)                   <span class="c">// 0.30000000000000004</span>
+<span class="fn">print</span>(<span class="n">2.0</span> * <span class="n">3</span>)                     <span class="c">// 6</span></code></pre>
 <pre><code><span class="kw">enum</span> Shape:
     Circle(<span class="kw">float</span>)
     Square(<span class="kw">float</span>)
