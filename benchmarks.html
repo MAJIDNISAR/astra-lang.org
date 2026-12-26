@@ -62,8 +62,8 @@
         <code>scripts/validate_metrics.sh</code> exercises the five
         differentiators end-to-end (13 checks, all pass), and
         <code>benchmarks/run.py</code> compares seven languages and fails if
-        any program's output differs. Measured 2026-11-11 on an Apple M2 Max,
-        macOS 26.1 (Python 3.11), with v0.13.5-alpha.
+        any program's output differs. Speed measured 2026-12-26 on an Apple M2 Max,
+        macOS 26.1 (Python 3.11), with v0.13.15-alpha.
       </p>
 <pre><code><span class="p">$</span> ./scripts/validate_metrics.sh
 ...
@@ -80,7 +80,7 @@ RESULT: all outputs verified.</code></pre>
         harness has been rebuilt and every number below re-measured; where
         Astra is slower than Rust, the table now shows it.</p>
       </div>
-      <dl class="glance"><div><dt>~5 ms</dt><dd>to verify a program (<code>validate_metrics.sh</code>, 2026-11-17), so an agent can check after every edit</dd></div><div><dt>2×</dt><dd>faster than Python's run alone, compile time included</dd></div><div><dt><!-- status:main-tests -->979<!-- /status:main-tests --> / 0</dt><dd>tests passed / failed in v0.13.14, 2026-12-24</dd></div></dl>
+      <dl class="glance"><div><dt>~5 ms</dt><dd>to verify a program (<code>validate_metrics.sh</code>, 2026-11-17), so an agent can check after every edit</dd></div><div><dt>2×</dt><dd>faster than Python's run alone, compile time included</dd></div><div><dt><!-- status:main-tests -->1012<!-- /status:main-tests --> / 0</dt><dd>tests passed / failed in v0.13.15, 2026-12-26</dd></div></dl>
     </div>
   </section>
 <div class="doc">
@@ -111,8 +111,8 @@ RESULT: all outputs verified.</code></pre>
       times each program as one process run (one warm-up, then the median of
       7 runs; 2 for Python and the Astra interpreter) and <strong>fails if
       any output differs</strong>. Spread between runs was typically a few
-      percent; the machine was not idle (load average 2–3.5 of 12 cores). Measured 2026-11-11 on v0.13.5-alpha. Apple clang 17 <code>-O2</code> · rustc 1.94
-      <code>-O</code> · Go 1.26 · OpenJDK 25 · Node 25 · Python 3.11 · Astra
+      percent; the machine was not idle (load average 1.4–5 of 12 cores at the start). Measured 2026-12-26 on v0.13.15-alpha (the 2026-11-11 run on v0.13.5-alpha had a busier machine: every language was 25–35% slower then, in the same ratios). Apple clang 17 <code>-O2</code> · rustc 1.100
+      <code>-O</code> · Go 1.27 · OpenJDK 27 · Node 26 · Python 3.11 · Astra
       via LLVM <code>-O2</code>. Median milliseconds, lower is better.</p>
       <figure class="viz" data-viz="grid" data-source="#bench-table" hidden>
         <div class="viz-frame"><canvas tabindex="0" role="img" aria-label="A 3D field of benchmark results: each column is a runtime, each row a workload; taller is faster. The timings are in the table below."></canvas></div>
@@ -121,13 +121,13 @@ RESULT: all outputs verified.</code></pre>
       <div class="table-wrap scroll numeric" role="region" tabindex="0" aria-label="Benchmark results in milliseconds (scrolls sideways)"><table id="bench-table">
         <thead><tr><th>Workload</th><th>Astra</th><th>Rust&nbsp;-O, checked</th><th>Rust&nbsp;-O</th><th>C&nbsp;-O2</th><th>Go</th><th>Java</th><th>Node.js</th><th>Python 3</th><th>Astra interpreter</th></tr></thead>
         <tbody>
-          <tr><td data-label="Workload">Recursive fib(38), calls</td><td data-label="Astra"><strong>180</strong></td><td data-label="Rust -O, checked">180</td><td data-label="Rust -O">140</td><td data-label="C -O2">140</td><td data-label="Go">158</td><td data-label="Java">168</td><td data-label="Node.js">421</td><td data-label="Python 3">5,512</td><td data-label="Astra interpreter">6,354</td></tr>
-          <tr><td data-label="Workload">200M-iteration integer loop</td><td data-label="Astra"><strong>149</strong></td><td data-label="Rust -O, checked">141</td><td data-label="Rust -O">58</td><td data-label="C -O2">58</td><td data-label="Go">140</td><td data-label="Java">203</td><td data-label="Node.js">1,542</td><td data-label="Python 3">25,464</td><td data-label="Astra interpreter">9,144</td></tr>
-          <tr><td data-label="Workload">Collatz steps, 1..1,000,000</td><td data-label="Astra"><strong>224</strong></td><td data-label="Rust -O, checked">222</td><td data-label="Rust -O">170</td><td data-label="C -O2">163</td><td data-label="Go">204</td><td data-label="Java">302</td><td data-label="Node.js">917</td><td data-label="Python 3">10,638</td><td data-label="Astra interpreter">9,687</td></tr>
-          <tr><td data-label="Workload">Mandelbrot 1000×1000, floats</td><td data-label="Astra"><strong>72</strong></td><td data-label="Rust -O, checked">72</td><td data-label="Rust -O">85</td><td data-label="C -O2">85</td><td data-label="Go">75</td><td data-label="Java">118</td><td data-label="Node.js">151</td><td data-label="Python 3">6,561</td><td data-label="Astra interpreter">7,260</td></tr>
-          <tr><td data-label="Workload">Grow a 10M array + 10 indexed passes</td><td data-label="Astra"><strong>117</strong></td><td data-label="Rust -O, checked">103</td><td data-label="Rust -O">76</td><td data-label="C -O2">80</td><td data-label="Go">149</td><td data-label="Java">386</td><td data-label="Node.js">332</td><td data-label="Python 3">11,862</td><td data-label="Astra interpreter">6,656</td></tr>
-          <tr><td data-label="Workload">50M small structs in a loop</td><td data-label="Astra"><strong>55</strong></td><td data-label="Rust -O, checked">54</td><td data-label="Rust -O">38</td><td data-label="C -O2">46</td><td data-label="Go">61</td><td data-label="Java">97</td><td data-label="Node.js">142</td><td data-label="Python 3">11,039</td><td data-label="Astra interpreter">14,200</td></tr>
-          <tr><td data-label="Workload">3M short strings by concatenation</td><td data-label="Astra"><strong>149</strong></td><td data-label="Rust -O, checked">287</td><td data-label="Rust -O">285</td><td data-label="C -O2">260</td><td data-label="Go">108</td><td data-label="Java">122</td><td data-label="Node.js">127</td><td data-label="Python 3">684</td><td data-label="Astra interpreter">842</td></tr>
+          <tr><td data-label="Workload">Recursive fib(38), calls</td><td data-label="Astra"><strong>139</strong></td><td data-label="Rust -O, checked">136</td><td data-label="Rust -O">106</td><td data-label="C -O2">106</td><td data-label="Go">121</td><td data-label="Java">126</td><td data-label="Node.js">295</td><td data-label="Python 3">3,699</td><td data-label="Astra interpreter">4,766</td></tr>
+          <tr><td data-label="Workload">200M-iteration integer loop</td><td data-label="Astra"><strong>115</strong></td><td data-label="Rust -O, checked">105</td><td data-label="Rust -O">46</td><td data-label="C -O2">44</td><td data-label="Go">106</td><td data-label="Java">156</td><td data-label="Node.js">1,143</td><td data-label="Python 3">18,381</td><td data-label="Astra interpreter">7,277</td></tr>
+          <tr><td data-label="Workload">Collatz steps, 1..1,000,000</td><td data-label="Astra"><strong>169</strong></td><td data-label="Rust -O, checked">164</td><td data-label="Rust -O">126</td><td data-label="C -O2">121</td><td data-label="Go">146</td><td data-label="Java">219</td><td data-label="Node.js">665</td><td data-label="Python 3">7,170</td><td data-label="Astra interpreter">7,591</td></tr>
+          <tr><td data-label="Workload">Mandelbrot 1000×1000, floats</td><td data-label="Astra"><strong>54</strong></td><td data-label="Rust -O, checked">56</td><td data-label="Rust -O">55</td><td data-label="C -O2">64</td><td data-label="Go">56</td><td data-label="Java">87</td><td data-label="Node.js">102</td><td data-label="Python 3">4,765</td><td data-label="Astra interpreter">6,411</td></tr>
+          <tr><td data-label="Workload">Grow a 10M array + 10 indexed passes</td><td data-label="Astra"><strong>92</strong></td><td data-label="Rust -O, checked">79</td><td data-label="Rust -O">57</td><td data-label="C -O2">62</td><td data-label="Go">123</td><td data-label="Java">333</td><td data-label="Node.js">230</td><td data-label="Python 3">8,929</td><td data-label="Astra interpreter">5,176</td></tr>
+          <tr><td data-label="Workload">50M small structs in a loop</td><td data-label="Astra"><strong>42</strong></td><td data-label="Rust -O, checked">41</td><td data-label="Rust -O">29</td><td data-label="C -O2">34</td><td data-label="Go">47</td><td data-label="Java">75</td><td data-label="Node.js">98</td><td data-label="Python 3">8,581</td><td data-label="Astra interpreter">10,939</td></tr>
+          <tr><td data-label="Workload">3M short strings by concatenation</td><td data-label="Astra"><strong>112</strong></td><td data-label="Rust -O, checked">206</td><td data-label="Rust -O">204</td><td data-label="C -O2">196</td><td data-label="Go">70</td><td data-label="Java">86</td><td data-label="Node.js">84</td><td data-label="Python 3">501</td><td data-label="Astra interpreter">818</td></tr>
         </tbody>
       </table></div>
       <p style="font-size:.85em">"Rust <code>-O</code>, checked" is Rust with
@@ -140,28 +140,29 @@ RESULT: all outputs verified.</code></pre>
       <ul>
         <li><strong>Floating point:</strong> in mandelbrot (from the
         Benchmarks Game) Astra is faster than C and plain Rust and ties
-        overflow-checked Rust: 72&nbsp;ms against 85&nbsp;ms (C, Rust) and
-        72&nbsp;ms (checked Rust).</li>
+        overflow-checked Rust: 54&nbsp;ms against 64&nbsp;ms (C), 55&nbsp;ms
+        (Rust) and 56&nbsp;ms (checked Rust).</li>
         <li><strong>Plain computation:</strong> Astra is at parity with
-        overflow-checked Rust on fib, loop and collatz (180 / 149 /
-        224&nbsp;ms against 180 / 141 / 222). Against unchecked Rust and C it
+        overflow-checked Rust on fib, loop and collatz (139 / 115 /
+        169&nbsp;ms against 136 / 105 / 164). Against unchecked Rust and C it
         is 1.3–2.6× slower, the price of always-on overflow checking
         (unchecked compilers can also vectorize the plain loop), not of the
         code generator.</li>
         <li><strong>Structs and arrays:</strong> structs match checked Rust;
-        arrays are within about 15%. A struct that doesn't outlive its scope
+        arrays are within about 16%. A struct that doesn't outlive its scope
         now lives on the stack, and array reads and bounds checks are compiled
         inline (each workload was 5–18× slower than Rust before).</li>
         <li><strong>Strings:</strong> faster than C and Rust in this workload
-        (149&nbsp;ms against 260–287): <code>"item-" + i.to_string()</code>
+        (112&nbsp;ms against 196–206): <code>"item-" + i.to_string()</code>
         formats the number straight into the result, with no temporary string
-        and no <code>printf</code>. Go is faster still (108&nbsp;ms).</li>
-        <li><strong>Against Python:</strong> native Astra is about 5–200× faster.</li>
+        and no <code>printf</code>. Go, Node.js and Java are faster still
+        (70–86&nbsp;ms).</li>
+        <li><strong>Against Python:</strong> native Astra is about 4.5–200× faster.</li>
         <li><strong>The interpreter</strong> (<code>astra run</code>, no LLVM
-        needed) beats CPython on the plain loop (9.1&nbsp;s vs 25.5), arrays
-        and collatz, and trails on recursive calls (fib), mandelbrot, structs
-        and strings (by 10–30%; in the 2026-10-30 run it was ahead on
-        mandelbrot). A redesign landed this
+        needed) beats CPython on the plain loop (7.3&nbsp;s vs 18.4) and
+        arrays (5.2&nbsp;s vs 8.9), is level on collatz (6% slower), and trails
+        on recursive calls (fib), mandelbrot and structs (by 27–35%) and
+        strings (by 63%). A redesign landed this
         round: each function body is lowered once to slot-resolved form, no
         name lookups, no AST-walk dispatch, then extended to structs, arrays,
         tuples, templates, <code>for</code>-each and <code>match</code>.</li>
@@ -256,7 +257,7 @@ RESULT: all outputs verified.</code></pre>
         <thead><tr><th>Model</th><th>Astra, first try</th><th>Astra, within 3 repairs</th><th>Python, first try</th><th>Python, within 3 repairs</th></tr></thead>
         <tbody>
           <tr><td data-label="Model">Claude Sonnet</td><td data-label="Astra, first try">2 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (0.88 repairs on average)</td><td data-label="Python, first try">16 / 16</td><td data-label="Python, within 3 repairs">16 / 16</td></tr>
-          <tr><td data-label="Model">Claude Sonnet, on <code>main</code> (2026-12-25)</td><td data-label="Astra, first try">15 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (0.12 repairs on average)</td><td data-label="Python, first try">16 / 16 (not re-run)</td><td data-label="Python, within 3 repairs">16 / 16 (not re-run)</td></tr>
+          <tr><td data-label="Model">Claude Sonnet, on <code>main</code> (2026-12-25; these fixes shipped in v0.13.15)</td><td data-label="Astra, first try">15 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (0.12 repairs on average)</td><td data-label="Python, first try">16 / 16 (not re-run)</td><td data-label="Python, within 3 repairs">16 / 16 (not re-run)</td></tr>
           <tr><td data-label="Model">qwen3-coder-30b (local)</td><td data-label="Astra, first try">0 / 16</td><td data-label="Astra, within 3 repairs">3 / 16</td><td data-label="Python, first try">6 / 16</td><td data-label="Python, within 3 repairs">9 / 16</td></tr>
         </tbody>
       </table></div>
@@ -269,7 +270,7 @@ RESULT: all outputs verified.</code></pre>
       text inside it. The smaller local model's most common errors were
       indexing a string with <code>s[i]</code> (in v0.13.14, use
       <code>s.char_at(i)</code>) and mixing braced and indented blocks in one file.</p>
-      <p>On <code>main</code> (not yet released): that
+      <p>Since v0.13.15: that
       error says the text is inside the <code>Result</code> and to add
       <code>?</code> or <code>.unwrap()</code>, or to <code>match</code> it,
       and <code>astra fix</code> adds it; one mistake now gives one error,
@@ -279,7 +280,7 @@ RESULT: all outputs verified.</code></pre>
       both engines, works.</p>
       <p>Claude Sonnet, run again on <code>main</code> with the same
       guide and tasks, solved 15 of 16 Astra tasks on the first try (2 of 16
-      with v0.13.14). The model still wrote
+      with v0.13.14); that code was released as v0.13.15. The model still wrote
       <code>read_file(path).split(..)</code> in 13 of its 16 first programs,
       because the guide used for this benchmark is fixed and predates the
       list of input types; <code>astra fix</code> added the
@@ -332,7 +333,7 @@ RESULT: all outputs verified.</code></pre>
       <div class="table-wrap stack"><table>
         <thead><tr><th>Metric</th><th>Value</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td data-label="Metric">Test suite</td><td data-label="Value"><strong>979 passed · 0 failed · 0 ignored</strong></td><td data-label="Source"><code>cargo test</code> at v0.13.14-alpha, 2026-12-24 (973 at v0.13.13-alpha, 933 at v0.13.12-alpha, 907 at v0.13.11-alpha, 893 at v0.13.10-alpha, 880 at v0.13.9-alpha, 877 at v0.13.8-alpha, 868 at v0.13.6/v0.13.7-alpha, 856 at v0.13.5-alpha, 847 at v0.13.3-alpha, 831 at v0.13.2-alpha, 796 at v0.13.1-alpha, 777 at v0.13.0-alpha, 760 at v0.12.2-alpha, 712 at v0.11.2-alpha, 449 at v0.9.1-alpha)</td></tr>
+          <tr><td data-label="Metric">Test suite</td><td data-label="Value"><strong>1012 passed · 0 failed · 0 ignored</strong></td><td data-label="Source"><code>cargo test</code> at v0.13.15-alpha, 2026-12-26 (979 at v0.13.14-alpha, 973 at v0.13.13-alpha, 933 at v0.13.12-alpha, 907 at v0.13.11-alpha, 893 at v0.13.10-alpha, 880 at v0.13.9-alpha, 877 at v0.13.8-alpha, 868 at v0.13.6/v0.13.7-alpha, 856 at v0.13.5-alpha, 847 at v0.13.3-alpha, 831 at v0.13.2-alpha, 796 at v0.13.1-alpha, 777 at v0.13.0-alpha, 760 at v0.12.2-alpha, 712 at v0.11.2-alpha, 449 at v0.9.1-alpha)</td></tr>
           <tr><td data-label="Metric">Build warnings</td><td data-label="Value"><strong>0</strong>: CI enforces <code>clippy -D warnings</code></td><td data-label="Source"><code>cargo build --quiet</code></td></tr>
           <tr><td data-label="Metric">Ignored-test burn-down</td><td data-label="Value"><strong>10 → 0 (complete)</strong></td><td data-label="Source">Release KPI: tests un-ignore only when the feature runs natively end-to-end</td></tr>
           <tr><td data-label="Metric">End-to-end regression suite</td><td data-label="Value"><strong>145 / 145</strong>: compile → IR → native run → stdout/exit-code asserted</td><td data-label="Source"><code>tests/regression_tests.rs</code></td></tr>
@@ -359,16 +360,16 @@ RESULT: all outputs verified.</code></pre>
       eight bugs, fixed in v0.13.5. Since v0.13.2 none of the
       eleven needs a workaround: they count with <code>Map</code> and rank
       with <code>sort_by_key</code> as a developer would. Measured on
-      <code>main</code> after v0.13.12-alpha, 2026-11-15.</p>
+      v0.13.15-alpha, 2026-12-26.</p>
       <div class="table-wrap stack"><table>
         <thead><tr><th>Metric</th><th>Result</th><th>What it means</th></tr></thead>
         <tbody>
           <tr><td data-label="Metric">Correct answers</td><td data-label="Result"><strong>11 / 11</strong> interpreter, <strong>11 / 11</strong> native</td><td data-label="What it means">same output and exit code as the Python reference</td></tr>
           <tr><td data-label="Metric">Lines of code vs Python</td><td data-label="Result"><strong>1.46×</strong> (median; 1.46× in total, was 2.08×)</td><td data-label="What it means">no workarounds left; the rest is padding, CSV parsing and number formatting that Python's library does; the target is 1.3×</td></tr>
-          <tr><td data-label="Metric">Native speed vs Python</td><td data-label="Result"><strong>6.9× faster</strong> (median)</td><td data-label="What it means">small programs, process start-up included</td></tr>
-          <tr><td data-label="Metric">Verify / build</td><td data-label="Result">about <strong>7 ms</strong> / <strong>95 ms</strong></td><td data-label="What it means">per real-world program, median, process start-up included (adoption benchmark, 2026-11-15)</td></tr>
-          <tr><td data-label="Metric">Error cases</td><td data-label="Result"><strong>6 / 6</strong> right code and line, <strong>2 / 6</strong> with a machine fix</td><td data-label="What it means">the release suite's error programs</td></tr>
-          <tr><td data-label="Metric">Mifa, init to running program</td><td data-label="Result">about <strong>1.0 s</strong> with a path dependency</td><td data-label="What it means"><code>mifa test</code>, a reproducible lockfile, JSON output and a self-hosted registry (publish, add by name, run) also checked; there is no central registry yet</td></tr>
+          <tr><td data-label="Metric">Native speed vs Python</td><td data-label="Result"><strong>7.6× faster</strong> (median)</td><td data-label="What it means">small programs, process start-up included</td></tr>
+          <tr><td data-label="Metric">Verify / build</td><td data-label="Result">about <strong>7 ms</strong> / <strong>99 ms</strong></td><td data-label="What it means">per real-world program, median, process start-up included (adoption benchmark, 2026-12-26)</td></tr>
+          <tr><td data-label="Metric">Error cases</td><td data-label="Result"><strong>6 / 6</strong> right code and line, <strong>4 / 6</strong> with a machine fix</td><td data-label="What it means">the release suite's error programs</td></tr>
+          <tr><td data-label="Metric">Mifa, init to running program</td><td data-label="Result">about <strong>0.4 s</strong> with a path dependency</td><td data-label="What it means"><code>mifa test</code>, a reproducible lockfile, JSON output and a self-hosted registry (publish, add by name, run) also checked; there is no central registry yet</td></tr>
         </tbody>
       </table></div>
       <p>The benchmark is <code>benchmarks/adoption/run.py</code>; it will be

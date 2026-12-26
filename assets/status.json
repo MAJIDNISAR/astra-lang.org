@@ -1,22 +1,21 @@
 {
  "updated": "2026-12-24",
  "release": {
-  "version": "v0.13.14-alpha",
-  "date": "2026-12-24",
-  "tests": 979,
+  "version": "v0.13.15-alpha",
+  "date": "2026-12-26",
+  "tests": 1012,
   "releaseChecks": "75 of 75",
   "platforms": [
    "macOS Apple Silicon",
    "macOS Intel",
    "Linux x64",
-   "Windows x64",
    "WebAssembly"
   ]
  },
  "main": {
-  "tests": 979,
+  "tests": 1012,
   "releaseChecks": "75 of 75",
-  "note": "Main is at v0.13.14-alpha - 979 tests"
+  "note": "Main is at v0.13.15-alpha - 1012 tests"
  },
  "astra": {
   "statuses": [
@@ -67,16 +66,18 @@
      "Math library: sin, log, pow, PI",
      "xs[-1], slice steps and pop",
      "todo() + astra fix for missing arms",
-     "s[i] on strings (on main)",
-     "Map + set comprehensions (on main)",
-     "Traits in modules and on int, str (on main)"
+     "Calling a call's result: pick(0)(7)"
     ]
    },
    {
     "id": "shipped",
-    "name": "New in v0.13.14",
+    "name": "New in v0.13.15",
     "items": [
-     "Calling a call's result: pick(0)(7)"
+     "Floats print in full",
+     "let shadowing in the same scope",
+     "Traits in modules and on int, str",
+     "Map + set comprehensions",
+     "s[i] on strings"
     ]
    },
    {
@@ -326,6 +327,12 @@
    "date": "2026-12-24",
    "tests": 979,
    "summary": "A call's result can be called directly (pick(0)(7), twice(double)(5)); Mifa gains Cargo's everyday commands: new, check, remove and fmt; serde_json updated for three advisories. Built for every platform: macOS, Linux, Windows and WebAssembly."
+  },
+  {
+   "version": "v0.13.15-alpha",
+   "date": "2026-12-26",
+   "tests": 1012,
+   "summary": "Floats print in full (the shortest digits that read back: 0.3333333333333333); a let may shadow a name in the same scope; traits declared in modules and implemented for int, float, bool and str; map and set comprehensions; s[i] on strings; map literals mixing a dyn's types; help and an astra fix edit for a value still inside a Result or Option; a try around a call that can throw is a compile error. Fixed: for i in 0..len(xs), map literals in scripts. Built for macOS, Linux and WebAssembly; the Windows build follows."
   }
  ],
  "memory": {

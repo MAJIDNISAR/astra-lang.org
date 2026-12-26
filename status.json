@@ -1,9 +1,9 @@
 {
-  "version": "v0.13.14-alpha",
-  "date": "2026-12-24",
-  "tests": 979,
+  "version": "v0.13.15-alpha",
+  "date": "2026-12-26",
+  "tests": 1012,
   "releaseChecks": "75 of 75",
-  "mainTests": 979,
+  "mainTests": 1012,
   "mainReleaseChecks": "75 of 75",
   "updated": "2026-12-24",
   "source": "assets/status.json"

@@ -102,7 +102,7 @@
 <span class="kw">let</span> checks = <span class="n">55</span>              <span class="c">// inferred int</span>
 
 <span class="fn">print</span>(<span class="s">"${name} v${version}: ${checks} release checks pass"</span>)</code></pre>
-      <p>On <code>main</code> (not yet released), a second <code>let</code>
+      <p>Since v0.13.15, a second <code>let</code>
       of a name shadows the first, in the same block too, and may change its
       type, as in Rust:</p>
 <pre><code><span class="kw">let</span> line = <span class="s">"  a b c  "</span>
@@ -125,7 +125,7 @@
       <p>Also <code>split</code>, <code>trim</code>, <code>substring</code>,
       <code>index_of</code>, <code>ends_with</code>, <code>to_upper</code>
       and <code>chars()</code>. <span class="badge done">v0.13.1</span></p>
-      <p>On <code>main</code> (not yet released): <code>s[i]</code> gives the
+      <p>Since v0.13.15, <code>s[i]</code> gives the
       character at position <code>i</code>, <code>s[-1]</code> the last one,
       and a range loop can use <code>len(s)</code> in its bounds.</p>
 <pre><code><span class="kw">let</span> word = <span class="s">"level"</span>
@@ -205,7 +205,7 @@
 
 <span class="fn">print</span>(<span class="fn">grade</span>(<span class="n">60</span>))          <span class="c">// pass</span>
 <span class="fn">print</span>(<span class="fn">grade</span>(<span class="n">60</span>, <span class="n">70</span>))      <span class="c">// fail</span>
-<span class="fn">print</span>(<span class="fn">sqrt</span>(<span class="n">2.0</span>))         <span class="c">// 1.41421</span></code></pre>
+<span class="fn">print</span>(<span class="fn">sqrt</span>(<span class="n">2.0</span>))         <span class="c">// 1.4142135623730951</span></code></pre>
       <p><code>elif</code> works in both syntaxes. A default value is a
       literal, parameters with defaults come last, and a call may leave them
       off from the end; there are no keyword arguments yet. <code>sqrt</code>
@@ -355,7 +355,7 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
       as the element, and a set prints and compares by value
       (<a href="#spellings-math">below</a>). Not yet: several
       <code>for</code>s in one comprehension.</p>
-      <p>On <code>main</code> (not yet released): with braces, the same form
+      <p>Since v0.13.15, with braces, the same form
       builds a map or a set.</p>
 <pre><code><span class="kw">fn</span> <span class="fn">main</span>():
     <span class="kw">let</span> words = [<span class="s">"apple"</span>, <span class="s">"fig"</span>, <span class="s">"kiwi"</span>]
@@ -386,7 +386,7 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
     <span class="fn">print</span>(<span class="s">&quot;${name} is ${age}&quot;</span>)     <span class="c">// ann is 31, then bo is 27</span>
 
 <span class="fn">print</span>(<span class="fn">round</span>(<span class="fn">sin</span>(PI / <span class="n">6</span>) * <span class="n">100</span>))    <span class="c">// 50</span>
-<span class="fn">print</span>(<span class="n">2</span> ** <span class="n">0.5</span>)                    <span class="c">// 1.41421</span>
+<span class="fn">print</span>(<span class="n">2</span> ** <span class="n">0.5</span>)                    <span class="c">// 1.4142135623730951</span>
 <span class="kw">let</span> x: <span class="kw">float</span> = <span class="n">3</span>
 <span class="fn">print</span>(x / <span class="n">2</span>)                       <span class="c">// 1.5</span>
 
@@ -419,9 +419,9 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
       needs <code>to_float()</code>). Rust's <code>loop:</code> and Python's
       <code>catch e:</code> work too. A function of your own with one of
       these names wins.</p>
-      <p>On <code>main</code> (not yet released), a float prints in full:
-      the shortest digits that read back as the same value, as in Python and
-      Rust. v0.13.14 rounds to 6 significant digits.</p>
+      <p>Since v0.13.15, a float prints in full: the shortest digits that
+      read back as the same value, as in Python and Rust (v0.13.14 rounded to
+      6 significant digits).</p>
 <pre><code><span class="fn">print</span>(<span class="n">1.0</span> / <span class="n">3.0</span>)                   <span class="c">// 0.3333333333333333</span>
 <span class="fn">print</span>(<span class="n">2</span> ** <span class="n">0.5</span>)                    <span class="c">// 1.4142135623730951</span>
 <span class="fn">print</span>(<span class="n">100000000.5</span>)                 <span class="c">// 100000000.5</span>
@@ -436,7 +436,7 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
         Shape::Circle(r) =&gt; PI * r * r
         Shape::Square(a) =&gt; <span class="fn">todo</span>(<span class="s">&quot;squares&quot;</span>)
 
-<span class="fn">print</span>(<span class="fn">area</span>(Shape::Circle(<span class="n">1.0</span>)))    <span class="c">// 3.14159</span>
+<span class="fn">print</span>(<span class="fn">area</span>(Shape::Circle(<span class="n">1.0</span>)))    <span class="c">// 3.141592653589793</span>
 <span class="fn">print</span>(<span class="fn">area</span>(Shape::Square(<span class="n">2.0</span>)))    <span class="c">// Runtime error: not yet written: squares</span></code></pre>
       <p><code>todo("what")</code> marks code not written yet: it
       type-checks as whatever is expected and stops the program with
@@ -460,7 +460,7 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
       <code>catch (e: str)</code> for a thrown message, <code>catch (e)</code>
       for an integer error code. A <code>try</code> catches only a
       <code>throw</code> written inside it: a throw that leaves its function
-      ends the program. On <code>main</code> (not yet released), calling a
+      ends the program. Since v0.13.15, calling a
       function that can throw inside a <code>try</code> is therefore a compile
       error naming the function, which says to return a <code>Result</code>
       and use <code>?</code>.</p>
@@ -645,10 +645,10 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
 
 <span class="fn">print</span>(Point { x: <span class="n">1</span>, y: <span class="n">2</span> } == Point { x: <span class="n">1</span>, y: <span class="n">2</span> })  <span class="c">// true</span>
 <span class="fn">print</span>(Point { x: <span class="n">1</span>, y: <span class="n">2</span> })   <span class="c">// Point { x: 1, y: 2 }</span></code></pre>
-      <p>An enum can derive them too (v0.13.13). On <code>main</code> (not yet
-      released), a variant may hold a list: <code>Items([1, 2])</code> prints
+      <p>An enum can derive them too (v0.13.13). Since v0.13.15, a variant
+      may hold a list: <code>Items([1, 2])</code> prints
       as <code>Items([1, 2])</code> and compares item by item.</p>
-      <p>On <code>main</code> (not yet released), a built-in type can implement
+      <p>Since v0.13.15, a built-in type can implement
       a trait: <code>impl Describe for int</code>, and the same for
       <code>float</code>, <code>bool</code> and <code>str</code>. The method is
       called on the value, and a bound <code>T: Describe</code> accepts it:</p>
@@ -725,8 +725,7 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       results, struct fields, and <code>Option</code> and <code>Map</code>
       values. A method call runs the method of the type inside, on both
       engines. A list literal that mixes types needs the annotation, as
-      <code>shapes</code> has above. On <code>main</code> (not yet released),
-      so may a map literal:
+      <code>shapes</code> has above. Since v0.13.15, so may a map literal:
       <code>let by_name: Map&lt;str, dyn Shape&gt; = {&quot;a&quot;: Square { side: 3 }, &quot;b&quot;: Rect { w: 2, h: 5 }}</code>,
       and <code>by_name[&quot;b&quot;].area()</code> is <code>10</code>. An enum can have methods too:
       <code>impl Light:</code>, called as <code>light.label()</code>. Methods
@@ -767,9 +766,9 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       <p>Import cycles, missing modules and private or unknown items are
       compile errors with code <code>E0013</code>, the same JSON diagnostics
       an agent already handles. A missing module or a cycle points at the
-      <code>import</code> line; on <code>main</code> (not yet released), a
-      private or unknown item points at the statement that names it. Also on
-      <code>main</code>, a module may declare a <code>pub trait</code>; another
+      <code>import</code> line; since v0.13.15, a
+      private or unknown item points at the statement that names it. Since
+      v0.13.15, a module may declare a <code>pub trait</code>; another
       file implements it and uses it by its path (<code>impl shapes::Shape for
       Rect</code>, <code>fn total&lt;T: shapes::Shape&gt;</code>,
       <code>[dyn shapes::Shape]</code>). Modules are resolved into one program before type checking,

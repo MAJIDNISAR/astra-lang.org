@@ -59,8 +59,8 @@
       <p class="lede">
         Prebuilt <code>astra</code> and <code>mifa</code> binaries for macOS
         (Intel and Apple Silicon) ship as
-        <a href="download.html">v0.13.14-alpha</a>, for Linux and Windows
-        too (early access; public
+        <a href="download.html">v0.13.15-alpha</a>, for Linux too, and
+        v0.13.14-alpha for Windows (early access; public
         downloads follow). These are the steps to follow with them.
       </p>
     </div>
@@ -83,10 +83,10 @@
   <section>
     <div class="wrap">
       <h2 id="download-a-release">Download a release</h2>
-      <p><strong>v0.13.14-alpha is available to early-access testers</strong>: see the <a href="download.html">downloads page</a>. Grab the archive for
+      <p><strong>v0.13.15-alpha is available to early-access testers</strong>: see the <a href="download.html">downloads page</a>. Grab the archive for
       your platform: <code>macos-x64</code>, <code>macos-arm64</code>,
       <code>linux-x64</code> or <code>windows-x64</code>
-      (all v0.13.14-alpha). Each contains
+      (v0.13.15-alpha; Windows v0.13.14-alpha). Each contains
       the <code>astra</code> compiler and the <code>mifa</code> package
       manager. Unpack, put them on your PATH, done.</p>
       <div class="callout">
@@ -124,7 +124,7 @@ Verification passed
       <h2 id="prerequisites">Prerequisites</h2>
       <p class="lead-in">Only native builds need these. <code>astra run</code> and <code>astra verify</code> work without them.</p>
       <ul>
-        <li><strong>LLVM tools</strong>: <code>llc</code> on your PATH (<code>brew install llvm</code> on macOS)</li>
+        <li><strong>LLVM tools</strong>: <code>llc</code> from LLVM 15 or newer on your PATH (<code>brew install llvm</code> on macOS; on Debian 12 install <code>llvm-16</code> or newer, the default LLVM 14 is too old)</li>
         <li><strong>A C compiler</strong>: <code>clang</code> or <code>gcc</code>, for linking the small runtime</li>
       </ul>
       <p>The compiler invokes <code>llc</code> and <code>clang</code> to

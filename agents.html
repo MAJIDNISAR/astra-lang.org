@@ -174,7 +174,7 @@
         reports all of its independent errors in one run, not just the first;
         capability errors (E0014) point at the offending built-in call. Errors
         in imported modules and in function signatures still have no line (<code>null</code>, never <code>0</code>).
-        On <code>main</code> (not yet released), a module error (E0013) for a
+        Since v0.13.15, a module error (E0013) for a
         private or unknown item points at the statement that names it.</li>
         <li><strong><code>suggestion</code></strong> is a human/LLM-readable repair hint, name-aware where possible.</li>
         <li>Success shape: <code>{"success": true, "diagnostics": []}</code>.</li>
@@ -206,7 +206,7 @@
         arm (E0021) and a missing trait method (E0020), each added with a
         <code>todo("..")</code> body that type-checks and stops the program
         with "not yet written" if it runs.</li>
-        <li><strong>On <code>main</code> (not yet released):</strong> a method
+        <li><strong>Fixed since v0.13.15:</strong> a method
         of the value inside a <code>Result</code> or <code>Option</code>
         called on the wrapper (E0007, <code>read_file(p).split(" ")</code>):
         the message says how to take the value out, and the fix adds
@@ -285,7 +285,7 @@ execute(binary)                              <span class="c"># native, already t
           <tr><td data-label="Code"><code>E0004</code></td><td data-label="Meaning">Type mismatch</td><td data-label="Typical agent repair">Align value type with the annotation / return type</td></tr>
           <tr><td data-label="Code"><code>E0005</code></td><td data-label="Meaning">Wrong number of arguments</td><td data-label="Typical agent repair">Match the call to the function signature</td></tr>
           <tr><td data-label="Code"><code>E0006</code></td><td data-label="Meaning">Condition must be boolean</td><td data-label="Typical agent repair">Use a comparison, not a bare value, in <code>if</code>/<code>while</code></td></tr>
-          <tr><td data-label="Code"><code>E0007</code></td><td data-label="Meaning">Unknown method</td><td data-label="Typical agent repair">Check the receiver type's supported methods; on a <code>Result</code> or <code>Option</code>, take the value out first (<code>?</code>, <code>.unwrap()</code> or <code>match</code>; on <code>main</code>, <code>astra fix</code> adds it)</td></tr>
+          <tr><td data-label="Code"><code>E0007</code></td><td data-label="Meaning">Unknown method</td><td data-label="Typical agent repair">Check the receiver type's supported methods; on a <code>Result</code> or <code>Option</code>, take the value out first (<code>?</code>, <code>.unwrap()</code> or <code>match</code>; since v0.13.15, <code>astra fix</code> adds it)</td></tr>
           <tr><td data-label="Code"><code>E0008</code></td><td data-label="Meaning">Cannot index non-array</td><td data-label="Typical agent repair">Index arrays only; check the variable's type</td></tr>
           <tr><td data-label="Code"><code>E0009</code></td><td data-label="Meaning">Duplicate definition</td><td data-label="Typical agent repair">Rename or remove the redefinition</td></tr>
           <tr><td data-label="Code"><code>E0010</code></td><td data-label="Meaning">Struct field error</td><td data-label="Typical agent repair">Use fields declared on the struct; check literal completeness</td></tr>
