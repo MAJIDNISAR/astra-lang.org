@@ -86,6 +86,7 @@
       <li><a href="#trait-objects">Trait objects</a></li>
       <li><a href="#modules">Modules</a></li>
       <li><a href="#calling-c">Calling C</a></li>
+      <li><a href="#tools-for-agents">Tools for agents</a></li>
       <li><a href="#the-compiler-pipeline">The compiler pipeline</a></li>
     </ol>
   </nav>
@@ -810,6 +811,43 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       C; <code>astra run</code> and the playground say to build the program
       instead. Lists, structs, pointers and callbacks can't cross the
       boundary yet.</p>
+    </div>
+  </section>
+
+  <section id="tools-for-agents">
+    <div class="wrap">
+      <h2>Tools for agents <span class="badge wip">on main</span></h2>
+      <p class="lead-in">A function an agent can call, with permissions the compiler proves.</p>
+<pre><code><span class="kw">struct</span> Count:
+    words: <span class="kw">int</span>
+    longest: <span class="kw">str</span>
+
+@<span class="fn">deny</span>(net, proc) <span class="kw">tool</span> <span class="kw">fn</span> <span class="fn">count_words</span>(text: <span class="kw">str</span>, min_length: <span class="kw">int</span> = <span class="n">1</span>) -&gt; Count:
+    <span class="s">&quot;Count the words of at least min_length letters and find the longest.&quot;</span>
+    <span class="kw">let</span> <span class="kw">mut</span> words = <span class="n">0</span>
+    <span class="kw">let</span> <span class="kw">mut</span> longest = <span class="s">&quot;&quot;</span>
+    <span class="kw">for</span> w <span class="kw">in</span> text.<span class="fn">split</span>(<span class="s">&quot; &quot;</span>):
+        <span class="kw">if</span> <span class="fn">len</span>(w) &gt;= min_length:
+            words += <span class="n">1</span>
+            <span class="kw">if</span> <span class="fn">len</span>(w) &gt; <span class="fn">len</span>(longest):
+                longest = w
+    <span class="kw">return</span> Count { words: words, longest: longest }
+
+<span class="kw">fn</span> <span class="fn">main</span>():
+    <span class="kw">let</span> c = <span class="fn">count_words</span>(<span class="s">&quot;tools are functions an agent can call&quot;</span>, <span class="n">4</span>)
+    <span class="fn">print</span>(<span class="s">&quot;${c.words} words, longest: ${c.longest}&quot;</span>)  <span class="c">// 4 words, longest: functions</span></code></pre>
+      <p>On <code>main</code> after v0.13.15. A <code>tool fn</code> is an
+      ordinary function that an agent can also call with JSON. Its first
+      line describes it, and its types become JSON Schemas:
+      <code>astra tools file.astra --json</code> prints each tool the way
+      the Model Context Protocol lists one, with the effects it uses.
+      <code>@deny(net, proc)</code> names effects the tool must never
+      reach, checked through every call it makes (E0014 with the call
+      chain). A type with no JSON form (a tuple, a map with
+      <code>int</code> keys, an enum variant with data) or a missing type
+      or description is the new error E0023. Next: serving your tools to an
+      agent (<code>astra mcp --serve</code>, <code>mifa serve</code>) and
+      JSON in programs.</p>
     </div>
   </section>
 

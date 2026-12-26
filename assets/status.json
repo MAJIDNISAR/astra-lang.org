@@ -66,7 +66,8 @@
      "Math library: sin, log, pow, PI",
      "xs[-1], slice steps and pop",
      "todo() + astra fix for missing arms",
-     "Calling a call's result: pick(0)(7)"
+     "Calling a call's result: pick(0)(7)",
+     "Tool functions for agents (on main)"
     ]
    },
    {
@@ -84,21 +85,18 @@
     "id": "next",
     "name": "Next",
     "items": [
-     "Boxed closures (a capturing closure as a value)",
-     "Concurrency"
+     "Tools served to agents over MCP",
+     "Source opens (v0.15 public preview)"
     ]
    },
    {
     "id": "planned",
     "name": "Planned",
     "items": [
-     "Standard library",
-     "LSP + editor support",
-     "Agent keywords (tool / agent)",
-     "Python interop",
-     "WASM target",
-     "GPU target",
-     "Source opens at v1.0-beta"
+     "prompt and agent",
+     "Boxed closures (a capturing closure as a value)",
+     "Python interop through MCP",
+     "WASM target"
     ]
    }
   ]
