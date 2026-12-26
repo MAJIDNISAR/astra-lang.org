@@ -124,7 +124,7 @@ Verification passed
       <h2 id="prerequisites">Prerequisites</h2>
       <p class="lead-in">Only native builds need these. <code>astra run</code> and <code>astra verify</code> work without them.</p>
       <ul>
-        <li><strong>LLVM tools</strong>: <code>llc</code> from LLVM 15 or newer on your PATH (<code>brew install llvm</code> on macOS; on Debian 12 install <code>llvm-16</code> or newer, the default LLVM 14 is too old)</li>
+        <li><strong>LLVM tools</strong>: <code>llc</code> from LLVM 15 or newer on your PATH (<code>brew install llvm</code> on macOS; on Debian 12 install <code>llvm-16</code> or newer, the default LLVM 14 is too old for v0.13.15-alpha; the next release, already on <code>main</code>, works with it)</li>
         <li><strong>A C compiler</strong>: <code>clang</code> or <code>gcc</code>, for linking the small runtime</li>
       </ul>
       <p>The compiler invokes <code>llc</code> and <code>clang</code> to
