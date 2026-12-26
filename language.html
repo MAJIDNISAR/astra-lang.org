@@ -356,7 +356,11 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
       (<a href="#spellings-math">below</a>). Not yet: several
       <code>for</code>s in one comprehension.</p>
       <p>Since v0.13.15, with braces, the same form
-      builds a map or a set.</p>
+      builds a map or a set. On <code>main</code>, for the next release, a
+      list prints too: <code>print([1, 2, 3])</code> shows
+      <code>[1, 2, 3]</code> and <code>"${xs}"</code> works the same, for
+      lists of numbers, strings, bools, structs and enums that derive
+      <code>Show</code>, and lists of those lists.</p>
 <pre><code><span class="kw">fn</span> <span class="fn">main</span>():
     <span class="kw">let</span> words = [<span class="s">"apple"</span>, <span class="s">"fig"</span>, <span class="s">"kiwi"</span>]
     <span class="kw">let</span> lengths = {w: <span class="fn">len</span>(w) <span class="kw">for</span> w <span class="kw">in</span> words <span class="kw">if</span> <span class="fn">len</span>(w) &gt; <span class="n">3</span>}
