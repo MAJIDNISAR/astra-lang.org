@@ -258,6 +258,7 @@ RESULT: all outputs verified.</code></pre>
         <tbody>
           <tr><td data-label="Model">Claude Sonnet</td><td data-label="Astra, first try">2 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (0.88 repairs on average)</td><td data-label="Python, first try">16 / 16</td><td data-label="Python, within 3 repairs">16 / 16</td></tr>
           <tr><td data-label="Model">Claude Sonnet, on <code>main</code> (2026-12-25; these fixes shipped in v0.13.15)</td><td data-label="Astra, first try">15 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (0.12 repairs on average)</td><td data-label="Python, first try">16 / 16 (not re-run)</td><td data-label="Python, within 3 repairs">16 / 16 (not re-run)</td></tr>
+          <tr><td data-label="Model">Claude Sonnet, on <code>main</code> (2026-12-27)</td><td data-label="Astra, first try">16 / 16</td><td data-label="Astra, within 3 repairs">16 / 16 (no repairs)</td><td data-label="Python, first try">16 / 16</td><td data-label="Python, within 3 repairs">16 / 16</td></tr>
           <tr><td data-label="Model">qwen3-coder-30b (local)</td><td data-label="Astra, first try">0 / 16</td><td data-label="Astra, within 3 repairs">3 / 16</td><td data-label="Python, first try">6 / 16</td><td data-label="Python, within 3 repairs">9 / 16</td></tr>
         </tbody>
       </table></div>
@@ -289,6 +290,29 @@ RESULT: all outputs verified.</code></pre>
       qwen4-35b-a3b is not shown: its Astra
       replies ran out of room while the model was still reasoning, so it
       will be run again with a larger reply limit.</p>
+      <p>On <code>main</code> since 2026-12-27, the benchmark also counts
+      what a correct program costs (tokens, model calls and time) and gives
+      the same tasks in TypeScript, checked with <code>tsc --strict</code> and
+      run with Node. Claude Sonnet, same guide and tasks, two samples each:</p>
+      <div class="table-wrap stack"><table>
+        <thead><tr><th>Per correct program</th><th>Astra</th><th>Python</th><th>TypeScript</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Per correct program">Correct on the first try</td><td data-label="Astra">16 / 16</td><td data-label="Python">16 / 16</td><td data-label="TypeScript">16 / 16</td></tr>
+          <tr><td data-label="Per correct program">Tokens (prompt and answer)</td><td data-label="Astra">11,814</td><td data-label="Python">1,666</td><td data-label="TypeScript">1,816</td></tr>
+          <tr><td data-label="Per correct program">Model calls</td><td data-label="Astra">1.0</td><td data-label="Python">1.0</td><td data-label="TypeScript">1.0</td></tr>
+          <tr><td data-label="Per correct program">Seconds (median)</td><td data-label="Astra">13.0</td><td data-label="Python">6.3</td><td data-label="TypeScript">7.0</td></tr>
+        </tbody>
+      </table></div>
+      <p>An Astra program costs about seven times the tokens of a Python one.
+      Most of that is the developer guide (about 5,700 tokens), which goes
+      with every Astra request, and Astra answers were about twice as long.
+      The token counts leave out the roughly 30,000 tokens the
+      <code>claude</code> command adds to every request whatever it asks,
+      which the run measures. In 14 of the 16 Astra programs, the model again
+      called <code>split</code> on <code>read_file</code>'s
+      <code>Result</code>, and <code>astra fix</code> repaired it without
+      asking the model again. Making the guide smaller, or giving a model
+      only the parts a task needs, is the next step.</p>
     </div>
   </section>
 
