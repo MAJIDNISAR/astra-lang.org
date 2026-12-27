@@ -97,14 +97,16 @@
       <p>Its tools are <code>verify</code>, <code>fix</code>, <code>run</code>,
       <code>build</code>, <code>format</code>, <code>explain</code> and
       <code>test</code>, and each answers with exactly the JSON the matching
-      command prints. Programs run in a separate process with a time limit and
+      command prints. On <code>main</code> there is also <code>context</code>
+      (below), which answers in source-like text a model reads directly. Programs run in a separate process with a time limit and
       capped output, and paths outside the folder the server started in are
       refused. The model reads the developer guide once, from the resource
       <code>astra://guide</code>; <code>astra://errors</code> lists every code.
       On <code>main</code>, the server points models at
       <code>astra://agent-guide</code> instead: the language on one page, a
-      third the size, with every example checked by the test suite. With it,
-      Claude Sonnet wrote correct programs for half the tokens
+      fifth the size, with every example checked by the test suite. With it,
+      Claude Sonnet wrote correct programs for 2.7 times Python&rsquo;s tokens
+      instead of 7.1 times
       (<a href="benchmarks.html#models-writing-astra">benchmarks</a>).</p>
     </div>
   </section>
@@ -140,6 +142,11 @@
             <td data-label="Command"><code>astra fix &lt;file&gt;</code> <span class="badge done">v0.12</span></td>
             <td data-label="What it does">Applies every machine-applicable fix, re-verifies, repeats, and writes the file. Accepts <code>--error-format=json</code>.</td>
             <td data-label="Exit code">0 = verified after fixing · non-zero = errors remain</td>
+          </tr>
+          <tr>
+            <td data-label="Command"><code>astra context &lt;file&gt; &lt;symbol&gt;</code> <span class="badge wip">on main</span></td>
+            <td data-label="What it does">To change one function, method (<code>Type.method</code>) or type without reading the whole file: its source, the signatures it calls, the types and constants it uses, its effects and every call site, with line numbers. A median 12% of the file over the examples. <code>--json</code> gives the same facts as data; <code>astra mcp</code> serves it as the tool <code>context</code>.</td>
+            <td data-label="Exit code">0 · 1 = the name isn't declared (the error lists the names that are)</td>
           </tr>
         </tbody>
       </table></div>

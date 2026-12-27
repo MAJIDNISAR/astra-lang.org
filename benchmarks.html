@@ -294,15 +294,16 @@ RESULT: all outputs verified.</code></pre>
       what a correct program costs (tokens, model calls and time) and gives
       the same tasks in TypeScript, checked with <code>tsc --strict</code> and
       run with Node. Claude Sonnet, same tasks, two samples each; Astra once
-      with the developer guide and once with the one-page agent guide:</p>
+      with the full developer guide, once with the one-page agent guide, and once
+      with that page trimmed to what the solutions use:</p>
       <div class="table-wrap stack"><table>
-        <thead><tr><th>Per correct program</th><th>Astra, developer guide</th><th>Astra, agent guide</th><th>Python</th><th>TypeScript</th></tr></thead>
+        <thead><tr><th>Per correct program</th><th>Astra, full guide</th><th>Astra, agent guide</th><th>Astra, trimmed</th><th>Python</th><th>TypeScript</th></tr></thead>
         <tbody>
-          <tr><td data-label="Per correct program">Correct on the first try</td><td data-label="Astra, developer guide">16 / 16</td><td data-label="Astra, agent guide">16 / 16</td><td data-label="Python">16 / 16</td><td data-label="TypeScript">16 / 16</td></tr>
-          <tr><td data-label="Per correct program">Tokens (prompt and answer)</td><td data-label="Astra, developer guide">11,814</td><td data-label="Astra, agent guide">5,888</td><td data-label="Python">1,666</td><td data-label="TypeScript">1,816</td></tr>
-          <tr><td data-label="Per correct program">Repaired by <code>astra fix</code></td><td data-label="Astra, developer guide">14 of 16</td><td data-label="Astra, agent guide">0 of 16</td><td data-label="Python">&ndash;</td><td data-label="TypeScript">&ndash;</td></tr>
-          <tr><td data-label="Per correct program">Model calls</td><td data-label="Astra, developer guide">1.0</td><td data-label="Astra, agent guide">1.0</td><td data-label="Python">1.0</td><td data-label="TypeScript">1.0</td></tr>
-          <tr><td data-label="Per correct program">Seconds (median)</td><td data-label="Astra, developer guide">13.0</td><td data-label="Astra, agent guide">12.5</td><td data-label="Python">6.3</td><td data-label="TypeScript">7.0</td></tr>
+          <tr><td data-label="Per correct program">Correct on the first try</td><td data-label="Astra, full guide">16 / 16</td><td data-label="Astra, agent guide">16 / 16</td><td data-label="Astra, trimmed">16 / 16</td><td data-label="Python">16 / 16</td><td data-label="TypeScript">16 / 16</td></tr>
+          <tr><td data-label="Per correct program">Tokens (prompt + answer)</td><td data-label="Astra, full guide">11,814</td><td data-label="Astra, agent guide">5,888</td><td data-label="Astra, trimmed">4,566</td><td data-label="Python">1,666</td><td data-label="TypeScript">1,816</td></tr>
+          <tr><td data-label="Per correct program">Repaired by <code>astra fix</code></td><td data-label="Astra, full guide">14 of 16</td><td data-label="Astra, agent guide">0 of 16</td><td data-label="Astra, trimmed">0 of 16</td><td data-label="Python">&ndash;</td><td data-label="TypeScript">&ndash;</td></tr>
+          <tr><td data-label="Per correct program">Model calls</td><td data-label="Astra, full guide">1.0</td><td data-label="Astra, agent guide">1.0</td><td data-label="Astra, trimmed">1.0</td><td data-label="Python">1.0</td><td data-label="TypeScript">1.0</td></tr>
+          <tr><td data-label="Per correct program">Seconds (median)</td><td data-label="Astra, full guide">13.0</td><td data-label="Astra, agent guide">12.5</td><td data-label="Astra, trimmed">11.3</td><td data-label="Python">6.3</td><td data-label="TypeScript">7.0</td></tr>
         </tbody>
       </table></div>
       <p>With the developer guide (about 9,400 tokens, sent with every
@@ -313,9 +314,15 @@ RESULT: all outputs verified.</code></pre>
       is the language on one page, a third of the size, and every example in
       it runs on both engines in the test suite. With it an Astra program
       costs 3.5 times Python's tokens, half of what it did, and no answer
-      needed <code>astra fix</code>. What remains is the guide itself (the
-      Astra prompt is about 4,400 tokens, Python's about 900) and answers
-      about twice as long. The token counts leave out the roughly 30,000
+      needed <code>astra fix</code>. The trimmed page keeps what differs
+      from Python and Rust: the 32 solutions read files and split text and
+      used no struct, enum or trait, and the one mistake the developer guide
+      ever let through (14 times) was calling <code>.split</code> on
+      <code>read_file</code>&rsquo;s <code>Result</code>. At 4,540 characters
+      instead of 7,196, it brings an Astra program to 2.7 times Python&rsquo;s
+      tokens, and every native build was correct too. What remains is the
+      guide itself (the Astra prompt is about 3,200 tokens, Python&rsquo;s
+      about 900) and answers about 1.8 times as long. The token counts leave out the roughly 30,000
       tokens the <code>claude</code> command adds to every request whatever
       it asks, which the run measures.</p>
       <p>The run also found two wrong answers, now fixed on
