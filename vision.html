@@ -287,8 +287,8 @@
         </div>
         <div class="def">
           <b>Real async runtime + stdlib core</b>
-          <p>async/await already parses and compiles natively (synchronous
-          lowering; the interpreter refuses <code>await</code>);
+          <p>async/await already parses and runs on both engines (synchronous
+          lowering on <code>main</code>: <code>await</code> runs the call to completion);
           a real task runtime and a standard library form under ARC memory
           management.</p>
         </div>

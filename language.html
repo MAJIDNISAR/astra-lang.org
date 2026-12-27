@@ -445,6 +445,10 @@ words.<span class="fn">sort_by_key</span>(|w| { -counts[w] })      <span class="
 <span class="fn">print</span>(<span class="n">100000000.5</span>)                 <span class="c">// 100000000.5</span>
 <span class="fn">print</span>(<span class="n">0.1</span> + <span class="n">0.2</span>)                   <span class="c">// 0.30000000000000004</span>
 <span class="fn">print</span>(<span class="n">2.0</span> * <span class="n">3</span>)                     <span class="c">// 6</span></code></pre>
+      <p>On <code>main</code> after v0.13.15, a float literal may have an
+      exponent, as in Python and Rust: <code>1e20</code>,
+      <code>2.5e-3</code>, <code>3E+8</code>. One too big for a
+      <code>float</code> (<code>1e400</code>) is a syntax error.</p>
 <pre><code><span class="kw">enum</span> Shape:
     Circle(<span class="kw">float</span>)
     Square(<span class="kw">float</span>)
