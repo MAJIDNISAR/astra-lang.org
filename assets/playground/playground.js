@@ -11,7 +11,7 @@
 
   var RUN_LIMIT_MS = 10000;
   var CHECK_DELAY_MS = 500;
-  var KEYWORDS = /^(let|struct|fn|def|if|else|while|for|in|do|break|continue|import|export|pub|try|catch|switch|case|default|return|true|false|mut|const|throw|enum|match|impl|trait|async|await)$/;
+  var KEYWORDS = /^(let|struct|fn|def|if|else|while|for|in|do|break|continue|import|export|pub|try|catch|switch|case|default|return|true|false|mut|const|throw|enum|match|impl|trait|async|await|elif|tool|dyn|as|and|or|not|loop|extern)$/;
   var TYPES = /^(int|float|bool|str|Vec|Map|Set|Result|Option|Self)$/;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -50,7 +50,7 @@
         if (!version) {
           call({ op: "version" }).then(function (a) {
             version = a.version || "?";
-            showVersion(version);
+            showVersion(version, a.build || "");
             setStatus("Ready. Compiler " + version + ", running in your browser.");
           });
         }
@@ -88,16 +88,20 @@
 
   // The badge under the heading names the release the page was published
   // for; once the module answers, it shows the version the module itself
-  // reports, and says so if the two ever differ.
-  function showVersion(v) {
+  // reports, and says so if the two ever differ. A module built from `main`
+  // after a release also reports `build` ("main <commit>").
+  function showVersion(v, build) {
     var badge = $("pg-version");
     var note = $("pg-version-note");
     if (!badge) return;
     var released = badge.textContent.replace(/^\s*compiler\s+/, "").trim();
     var loaded = /^v/.test(v) ? v : "v" + v;
-    badge.textContent = "compiler " + loaded;
+    badge.textContent = "compiler " + loaded + (build ? " + " + build : "");
     badge.title = "Reported by the loaded astra.wasm";
-    if (released && loaded !== released && note) {
+    if (build && note) {
+      badge.className = "badge wip";
+      note.textContent = "Built from main after the " + loaded + " release: it also runs what the tour marks \u201con main\u201d. The downloads are " + released + ".";
+    } else if (released && loaded !== released && note) {
       badge.className = "badge wip";
       note.textContent = "This module reports " + loaded + "; the latest release is " + released + ".";
     }

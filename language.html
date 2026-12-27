@@ -867,6 +867,16 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       problem and the byte where it is; an <code>Option</code> field may be
       missing, and unknown keys are skipped. The code for each type is
       written in Astra by the compiler, so both engines run the same code.</p>
+      <p>Three complete tools are in the repository's <code>examples/tools/</code>
+      (on <code>main</code>): <code>file_stats</code> (lines, words and the
+      most frequent words of a file), <code>csv_query</code> (filter, sort and
+      pick columns of a CSV file, with an enum and an optional struct as
+      parameters) and <code>log_scan</code> (lines per level and the entries
+      that matter). Each reads files and nothing else, takes its arguments as
+      one JSON object and answers in JSON, the way an MCP server will call
+      it. Their schemas are pinned and every recorded call is checked on
+      both engines. The playground example <em>Tools an agent can call, and JSON</em> runs one
+      in your browser.</p>
     </div>
   </section>
 
