@@ -130,6 +130,15 @@
       <p>Since v0.13.15, <code>s[i]</code> gives the
       character at position <code>i</code>, <code>s[-1]</code> the last one,
       and a range loop can use <code>len(s)</code> in its bounds.</p>
+      <p>On <code>main</code> after v0.13.15, every string position counts
+      bytes, as in Rust: <code>len</code>, <code>index_of</code>,
+      <code>char_at</code>, <code>substring</code> and slices agree, so
+      <code>s[s.index_of(&quot;/&quot;):]</code> is right on text such as
+      <code>h&eacute;llo/x</code>. <code>char_at(i)</code> returns the whole
+      character that starts at byte <code>i</code>, <code>byte_at(i)</code>
+      the byte as an <code>int</code>, and a position inside a multi-byte
+      character stops the program and names it. To count or index
+      characters, use <code>chars()</code>.</p>
 <pre><code><span class="kw">let</span> word = <span class="s">"level"</span>
 <span class="fn">print</span>(word[<span class="n">0</span>])                   <span class="c">// l</span>
 <span class="fn">print</span>(word[<span class="n">-1</span>])                  <span class="c">// l</span>
