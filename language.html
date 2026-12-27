@@ -87,6 +87,7 @@
       <li><a href="#modules">Modules</a></li>
       <li><a href="#calling-c">Calling C</a></li>
       <li><a href="#tools-for-agents">Tools for agents</a></li>
+      <li><a href="#files-and-time">Files, paths and time</a></li>
       <li><a href="#the-compiler-pipeline">The compiler pipeline</a></li>
     </ol>
   </nav>
@@ -867,16 +868,51 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       problem and the byte where it is; an <code>Option</code> field may be
       missing, and unknown keys are skipped. The code for each type is
       written in Astra by the compiler, so both engines run the same code.</p>
-      <p>Three complete tools are in the repository's <code>examples/tools/</code>
+      <p>Four complete tools are in the repository's <code>examples/tools/</code>
       (on <code>main</code>): <code>file_stats</code> (lines, words and the
       most frequent words of a file), <code>csv_query</code> (filter, sort and
       pick columns of a CSV file, with an enum and an optional struct as
-      parameters) and <code>log_scan</code> (lines per level and the entries
-      that matter). Each reads files and nothing else, takes its arguments as
+      parameters), <code>log_scan</code> (lines per level and the entries
+      that matter) and <code>find_files</code> (every file under a directory,
+      with sizes). Each reads files and nothing else, takes its arguments as
       one JSON object and answers in JSON, the way an MCP server will call
       it. Their schemas are pinned and every recorded call is checked on
       both engines. The playground example <em>Tools an agent can call, and JSON</em> runs one
       in your browser.</p>
+    </div>
+  </section>
+
+  <section id="files-and-time">
+    <div class="wrap">
+      <h2>Files, paths and time <span class="badge wip">on main</span></h2>
+      <p class="lead-in">List and make directories, join paths, read the clock and ISO-8601 times.</p>
+<pre><code><span class="kw">fn</span> <span class="fn">main</span>():
+    <span class="kw">let</span> log = <span class="fn">path_join</span>(<span class="s">&quot;logs/2026&quot;</span>, <span class="s">&quot;app.log&quot;</span>)
+    <span class="fn">print</span>(<span class="fn">path_parent</span>(log))  <span class="c">// logs/2026</span>
+    <span class="fn">print</span>(<span class="fn">path_extension</span>(<span class="s">&quot;backup.tar.gz&quot;</span>))  <span class="c">// gz</span>
+    <span class="kw">let</span> t = <span class="fn">parse_time</span>(<span class="s">&quot;2026-12-27T15:04:05+02:00&quot;</span>).<span class="fn">unwrap</span>()
+    <span class="fn">print</span>(<span class="fn">format_time</span>(t))  <span class="c">// 2026-12-27T13:04:05Z</span>
+    <span class="fn">print</span>(<span class="fn">format_time</span>(t + <span class="n">90</span> * <span class="n">60</span> * <span class="n">1000</span>))  <span class="c">// 2026-12-27T14:34:05Z</span>
+    <span class="kw">match</span> <span class="fn">parse_time</span>(<span class="s">&quot;2026-02-30&quot;</span>):
+        Ok(_) =&gt; <span class="fn">print</span>(<span class="s">&quot;ok&quot;</span>)
+        Err(e) =&gt; <span class="fn">print</span>(e)  <span class="c">// `2026-02-30`: 2026-02 has no day 30</span></code></pre>
+      <p>On <code>main</code> after v0.13.15, on both engines.
+      <code>list_dir(path)</code> returns the names in a directory, sorted;
+      <code>file_exists</code>, <code>is_dir</code>, <code>file_size</code>,
+      <code>make_dir</code> (with missing parents) and <code>remove_file</code>
+      complete the set, all under the <code>fs</code> effect. The path
+      functions join and split <code>/</code> paths the way Rust&rsquo;s
+      <code>Path</code> does. The clock is an effect of its own,
+      <code>clock</code>: <code>now_ms()</code>, <code>monotonic_ms()</code>
+      for durations and <code>sleep_ms(n)</code>, so <code>--deny clock</code>
+      or a tool&rsquo;s <code>@deny(clock)</code> forbid reading the time, and a
+      <code>@pure</code> function cannot. <code>format_time</code> and
+      <code>parse_time</code> convert milliseconds since 1970 to and from
+      ISO-8601 in UTC, offsets included; a bad time is an error value that
+      says what is wrong. A fourth example tool, <code>find_files</code>, walks
+      a directory tree with them. Not yet: file times, copy and rename, local
+      time zones. In the playground the files and the clock are not available;
+      the path and time functions run.</p>
     </div>
   </section>
 
