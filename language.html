@@ -89,6 +89,7 @@
       <li><a href="#tools-for-agents">Tools for agents</a></li>
       <li><a href="#files-and-time">Files, paths and time</a></li>
       <li><a href="#format-specs">Format specs and printing</a></li>
+      <li><a href="#python-builtins">Python&rsquo;s built-ins</a></li>
       <li><a href="#the-compiler-pipeline">The compiler pipeline</a></li>
     </ol>
   </nav>
@@ -972,6 +973,35 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       used as a value may <code>return</code>, <code>break</code> or
       <code>continue</code>, as in Rust; a native build used to ignore the
       <code>return</code>.</p>
+    </div>
+  </section>
+
+  <section id="python-builtins">
+    <div class="wrap">
+      <h2>Python&rsquo;s built-ins as written <span class="badge wip">on main</span></h2>
+      <p class="lead-in">The spellings a Python programmer, or a model, reaches for first.</p>
+<pre><code><span class="kw">fn</span> <span class="fn">main</span>():
+    <span class="kw">let</span> xs = [<span class="n">5</span>, <span class="n">3</span>, <span class="n">8</span>]
+    xs.<span class="fn">append</span>(<span class="n">1</span>)
+    <span class="fn">print</span>(<span class="fn">sorted</span>(xs), xs, <span class="fn">sum</span>(xs))  <span class="c">// [1, 3, 5, 8] [5, 3, 8, 1] 17</span>
+    <span class="fn">print</span>(<span class="fn">int</span>(<span class="s">&quot;42&quot;</span>) + <span class="n">1</span>, <span class="fn">int</span>(<span class="n">3.9</span>), <span class="fn">float</span>(<span class="s">&quot;2.5&quot;</span>) * <span class="n">2.0</span>, <span class="fn">str</span>(xs))
+    <span class="c">// 43 3 5 [5, 3, 8, 1]</span>
+    <span class="fn">print</span>(<span class="s">&quot;a-b-c&quot;</span>.<span class="fn">count</span>(<span class="s">&quot;-&quot;</span>), <span class="s">&quot;report.csv&quot;</span>.<span class="fn">endswith</span>(<span class="s">&quot;.csv&quot;</span>))  <span class="c">// 2 true</span>
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="n">2</span>):
+        <span class="fn">print</span>(i)                    <span class="c">// 0, then 1</span>
+    <span class="kw">let</span> n = <span class="fn">int</span>(<span class="s">&quot;abc&quot;</span>)
+    <span class="c">// Runtime error: int() of a str that is not a whole number: abc</span></code></pre>
+      <p><code>xs.append</code>, <code>sorted(xs)</code> (a sorted copy;
+      <code>xs.sort()</code> sorts in place), <code>sum(xs)</code>,
+      <code>range(n)</code>, <code>startswith</code> / <code>endswith</code>,
+      <code>s.count(t)</code> and the conversions <code>int(x)</code>,
+      <code>float(x)</code> and <code>str(x)</code> now work as in Python, on
+      both engines. Like Python, <code>int(s)</code> stops the program when
+      <code>s</code> is not a number (exit code 1, with the message above);
+      <code>parse_int(s)</code> returns an <code>Option</code> for input that
+      may be bad. A program&rsquo;s own function or method of the same name
+      still wins. The one-page agent guide no longer has to warn about these
+      names.</p>
     </div>
   </section>
 

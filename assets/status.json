@@ -72,7 +72,8 @@
      "Files, paths and time (on main)",
      "Format specs in ${} (on main)",
      "One-page agent guide (on main)",
-     "astra context for agents (on main)"
+     "astra context for agents (on main)",
+     "Python built-ins: sorted, sum, int(), str() (on main)"
     ]
    },
    {
