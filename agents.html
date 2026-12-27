@@ -100,7 +100,12 @@
       command prints. Programs run in a separate process with a time limit and
       capped output, and paths outside the folder the server started in are
       refused. The model reads the developer guide once, from the resource
-      <code>astra://guide</code>; <code>astra://errors</code> lists every code.</p>
+      <code>astra://guide</code>; <code>astra://errors</code> lists every code.
+      On <code>main</code>, the server points models at
+      <code>astra://agent-guide</code> instead: the language on one page, a
+      third the size, with every example checked by the test suite. With it,
+      Claude Sonnet wrote correct programs for half the tokens
+      (<a href="benchmarks.html#models-writing-astra">benchmarks</a>).</p>
     </div>
   </section>
 

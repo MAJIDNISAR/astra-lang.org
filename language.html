@@ -88,6 +88,7 @@
       <li><a href="#calling-c">Calling C</a></li>
       <li><a href="#tools-for-agents">Tools for agents</a></li>
       <li><a href="#files-and-time">Files, paths and time</a></li>
+      <li><a href="#format-specs">Format specs and printing</a></li>
       <li><a href="#the-compiler-pipeline">The compiler pipeline</a></li>
     </ol>
   </nav>
@@ -931,6 +932,46 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       a directory tree with them. Not yet: file times, copy and rename, local
       time zones. In the playground the files and the clock are not available;
       the path and time functions run.</p>
+    </div>
+  </section>
+
+  <section id="format-specs">
+    <div class="wrap">
+      <h2>Format specs, <code>print(a, b)</code>, early exits <span class="badge wip">on main</span></h2>
+      <p class="lead-in">Pad, align, round and group numbers inside <code>${}</code>, as in Python and Rust.</p>
+<pre><code><span class="kw">fn</span> <span class="fn">main</span>():
+    <span class="kw">let</span> rows = [(<span class="s">&quot;tea&quot;</span>, <span class="n">3</span>, <span class="n">2.5</span>), (<span class="s">&quot;cake&quot;</span>, <span class="n">12</span>, <span class="n">3.75</span>)]
+    <span class="fn">print</span>(<span class="s">&quot;${&quot;item&quot;:&lt;6}${&quot;qty&quot;:&gt;5}${&quot;total&quot;:&gt;9}&quot;</span>)  <span class="c">// item    qty    total</span>
+    <span class="kw">for</span> (name, qty, price) <span class="kw">in</span> rows:
+        <span class="fn">print</span>(<span class="s">&quot;${name:&lt;6}${qty:&gt;5}${qty.to_float() * price:&gt;9.2}&quot;</span>)
+        <span class="c">// tea       3     7.50</span>
+        <span class="c">// cake     12    45.00</span>
+    <span class="fn">print</span>(<span class="s">&quot;${1234567.891:,.2}&quot;</span>, <span class="s">&quot;${7:03}&quot;</span>, <span class="s">&quot;${&quot;mid&quot;:*^7}&quot;</span>)
+    <span class="c">// 1,234,567.89 007 **mid**</span>
+    <span class="kw">let</span> counts: <span class="kw">Map</span>&lt;<span class="kw">str</span>, <span class="kw">int</span>&gt; = {}
+    <span class="kw">for</span> w <span class="kw">in</span> <span class="s">&quot;to be or not to be&quot;</span>.<span class="fn">split</span>(<span class="s">&quot; &quot;</span>):
+        counts[w] = counts.<span class="fn">get</span>(w, <span class="n">0</span>) + <span class="n">1</span>
+    <span class="fn">print</span>(counts, <span class="fn">max</span>([<span class="n">3</span>, <span class="n">9</span>, <span class="n">4</span>]))  <span class="c">// {to: 2, be: 2, or: 1, not: 1} 9</span>
+    <span class="kw">let</span> n = <span class="kw">match</span> <span class="fn">parse_int</span>(<span class="s">&quot;x&quot;</span>):
+        Some(v) =&gt; v
+        None =&gt; <span class="kw">return</span>             <span class="c">// leaves main here</span>
+    <span class="fn">print</span>(n)</code></pre>
+      <p><code>${value:spec}</code> takes the specs Python&rsquo;s f-strings
+      and Rust&rsquo;s <code>format!</code> share: <code>&lt;8</code>,
+      <code>&gt;8</code> and <code>^8</code> align in a width, a character
+      before them fills (<code>*^8</code>), <code>05</code> pads a number with
+      zeros after its sign, <code>,</code> groups thousands and <code>.2</code>
+      gives a float two decimals (Python&rsquo;s <code>.2f</code>). A spec is
+      checked against its value: decimals on an int or <code>,</code> on a
+      string is a compile error, and so is text that is neither a value nor a
+      spec. Before this, text after the value was dropped without a word:
+      <code>"${n:03}"</code> printed <code>5</code>.
+      <code>print(a, b)</code> prints its values joined by spaces (it printed
+      only the first), <code>m.get(k, default)</code> and
+      <code>max(xs)</code> of a list work, and an arm of a <code>match</code>
+      used as a value may <code>return</code>, <code>break</code> or
+      <code>continue</code>, as in Rust; a native build used to ignore the
+      <code>return</code>.</p>
     </div>
   </section>
 
