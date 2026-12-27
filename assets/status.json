@@ -13,9 +13,9 @@
   ]
  },
  "main": {
-  "tests": 1012,
+  "tests": 1042,
   "releaseChecks": "75 of 75",
-  "note": "Main is at v0.13.15-alpha - 1012 tests"
+  "note": "Main is at v0.13.15-alpha - 1042 tests"
  },
  "astra": {
   "statuses": [
@@ -67,7 +67,8 @@
      "xs[-1], slice steps and pop",
      "todo() + astra fix for missing arms",
      "Calling a call's result: pick(0)(7)",
-     "Tool functions for agents (on main)"
+     "Tool functions for agents (on main)",
+     "JSON in programs (on main)"
     ]
    },
    {

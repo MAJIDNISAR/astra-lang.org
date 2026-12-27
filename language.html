@@ -846,8 +846,27 @@ s.<span class="fn">push</span>(<span class="s">&quot;save&quot;</span>)
       chain). A type with no JSON form (a tuple, a map with
       <code>int</code> keys, an enum variant with data) or a missing type
       or description is the new error E0023. Next: serving your tools to an
-      agent (<code>astra mcp --serve</code>, <code>mifa serve</code>) and
-      JSON in programs.</p>
+      agent (<code>astra mcp --serve</code>, <code>mifa serve</code>).</p>
+      <pre><code><span class="kw">struct</span> Point:
+    x: <span class="kw">int</span>
+    y: <span class="kw">int</span>
+    label: <span class="kw">Option</span>&lt;<span class="kw">str</span>&gt;
+
+<span class="kw">fn</span> <span class="fn">main</span>():
+    <span class="kw">let</span> p = Point { x: <span class="n">1</span>, y: <span class="n">2</span>, label: None }
+    <span class="fn">print</span>(<span class="fn">to_json</span>(p))  <span class="c">// {"x":1,"y":2,"label":null}</span>
+    <span class="kw">let</span> bad: <span class="kw">Result</span>&lt;Point, <span class="kw">str</span>&gt; = <span class="fn">from_json</span>(<span class="s">&quot;{\&quot;x\&quot;: 5}&quot;</span>)
+    <span class="kw">match</span> bad:
+        Ok(_) =&gt; <span class="fn">print</span>(<span class="s">&quot;ok&quot;</span>)
+        Err(e) =&gt; <span class="fn">print</span>(e)  <span class="c">// JSON: missing field `y` of Point at byte 0</span></code></pre>
+      <p>Also on <code>main</code>: JSON in programs.
+      <code>to_json(value)</code> writes any value with a JSON form, and
+      <code>from_json(text)</code> reads one back as a
+      <code>Result</code>, the type taken from where the result goes
+      (<code>let p: Point = from_json(text)?</code>). An error names the
+      problem and the byte where it is; an <code>Option</code> field may be
+      missing, and unknown keys are skipped. The code for each type is
+      written in Astra by the compiler, so both engines run the same code.</p>
     </div>
   </section>
 
